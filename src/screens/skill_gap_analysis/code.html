@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill Gap Analysis | CareerMentor AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(191, 221, 240, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .radar-container {
+            filter: drop-shadow(0 10px 15px rgba(43, 99, 137, 0.1));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#98ccf8",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary": "#6a5d45",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-fixed": "#241a07",
+                        "tertiary-container": "#cab89b",
+                        "surface": "#f9f9ff",
+                        "on-secondary-container": "#4a6677",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9ff",
+                        "on-surface-variant": "#41474e",
+                        "on-surface": "#111c2d",
+                        "inverse-surface": "#263143",
+                        "primary-container": "#8cc0eb",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#cbe6ff",
+                        "surface-dim": "#cfdaf2",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001e30",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "secondary-container": "#c6e4f7",
+                        "secondary": "#466272",
+                        "on-background": "#111c2d",
+                        "secondary-fixed": "#c9e7fa",
+                        "outline": "#71787f",
+                        "secondary-fixed-dim": "#adcbdd",
+                        "on-tertiary-container": "#554832",
+                        "on-primary-container": "#0d4f74",
+                        "inverse-primary": "#98ccf8",
+                        "on-secondary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#054b70",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6389",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#52452f",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d8e3fb",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#2e4a5a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#2b6389",
+                        "tertiary-fixed-dim": "#d7c4a7",
+                        "tertiary-fixed": "#f4e0c1",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#FFF9D2] text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="bg-surface/80 backdrop-blur-xl bg-surface/60 shadow-sm fixed top-0 sticky z-50 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base max-w-max-width mx-auto">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young student with a friendly and focused expression, wearing modern business casual attire. The lighting is soft and warm, set against a minimalist light-mode workspace background with soft blue accents, embodying a futuristic minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd-sKisKjvDbP_VVlWzx-M3cO42qk1zTZN6TlraT6CgKobKxX7WB3IlSDEGRR-tY781VOAsVEfrQaG0_BW5moa83fdjLD4Opee8bi6oTLcbEPha9K3lQX93I6lII8EUOi8EECloaawa7HVnL6zbmNAd39dJPOWzbjUlAcDv7gt5jMYkUzxDzhSyo45bkv4XA3Lp7RtC5ZZez7T07oYPyuph4QlHzmsWgZQtegFAVhOoV4vKhJRqZU"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">CareerMentor AI</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Guide</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Resume</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Jobs</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#">Learn</a>
+<a class="text-primary font-label-md" href="#">Plan</a>
+</nav>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-lg">
+<!-- Header & Goal Selector -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div class="space-y-xs">
+<span class="text-primary font-label-md tracking-wider uppercase">Strategic Analysis</span>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Skill Gap Analysis</h2>
+<p class="text-on-surface-variant max-w-2xl font-body-lg">Evaluating your current profile against the <span class="font-bold text-primary">AI Engineer</span> benchmark.</p>
+</div>
+<div class="flex items-center gap-xs px-4 py-2 bg-secondary-container/30 rounded-full border border-white/50 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">target</span>
+<span class="font-label-md text-on-secondary-container">Target: AI Engineer (Senior)</span>
+</div>
+</section>
+<!-- Bento Layout for Analysis -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Side: Visualization Card -->
+<div class="lg:col-span-7 bg-[#FFEBCC] rounded-[24px] p-md md:p-lg shadow-[0_8px_32px_rgba(30,41,59,0.04)] relative overflow-hidden flex flex-col items-center justify-center min-h-[450px]">
+<div class="absolute top-6 left-6 z-10">
+<h3 class="font-title-lg text-title-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">radar</span>
+                        Proficiency Map
+                    </h3>
+</div>
+<div class="w-full h-full flex items-center justify-center radar-container pt-8">
+<canvas class="max-w-[450px] w-full" id="skillRadar"></canvas>
+</div>
+<div class="absolute bottom-6 left-6 right-6 flex justify-between gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary shadow-sm"></div>
+<span class="text-label-sm">Your Current Level</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container shadow-sm"></div>
+<span class="text-label-sm">Required Proficiency</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Stats & Gap Indicator -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Gap Indicator Card -->
+<div class="glass-card rounded-[24px] p-md md:p-lg flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<div class="z-10 space-y-sm">
+<h4 class="font-label-md text-on-surface-variant uppercase">Overall Readiness</h4>
+<div class="relative inline-flex items-center justify-center">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-white/20" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="64" cy="64" fill="transparent" r="56" stroke="currentColor" stroke-dasharray="351.85" stroke-dashoffset="126.66" stroke-width="12"></circle>
+</svg>
+<span class="absolute text-display-lg-mobile font-bold text-primary">64%</span>
+</div>
+<p class="font-title-lg text-title-lg text-on-surface">36% Gap to Target</p>
+<p class="text-label-sm text-on-surface-variant max-w-[200px] mx-auto">Approximately 4 months of dedicated study to reach target.</p>
+</div>
+<!-- Atmospheric Effect -->
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<!-- High Priority Gaps -->
+<div class="bg-surface-container-low rounded-[24px] p-md md:p-lg space-y-md border border-white/50">
+<h4 class="font-title-lg text-title-lg text-on-surface">Priority Gaps</h4>
+<div class="space-y-sm">
+<!-- Gap Item 1 -->
+<div class="flex items-center gap-4 p-3 bg-white/60 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-error-container/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-error">trending_up</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md">Deep Learning</span>
+<span class="text-label-sm text-error font-bold">-45%</span>
+</div>
+<div class="w-full bg-white h-1.5 rounded-full mt-1">
+<div class="bg-error h-full rounded-full w-[40%]"></div>
+</div>
+</div>
+</div>
+<!-- Gap Item 2 -->
+<div class="flex items-center gap-4 p-3 bg-white/60 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">data_object</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-label-md">PyTorch/TensorFlow</span>
+<span class="text-label-sm text-tertiary font-bold">-30%</span>
+</div>
+<div class="w-full bg-white h-1.5 rounded-full mt-1">
+<div class="bg-tertiary h-full rounded-full w-[60%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommendations Section -->
+<section class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">AI Learning Path</h3>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+                    View Full Roadmap <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Course Card 1 -->
+<div class="glass-card rounded-[24px] p-md space-y-md flex flex-col hover:shadow-lg transition-all hover:-translate-y-1">
+<div class="h-40 rounded-xl overflow-hidden bg-white/50 relative">
+<img class="w-full h-full object-cover" data-alt="A modern, high-tech digital graphic representing deep learning and neural networks. Glowing blue interconnected nodes and data streams pulse against a soft pastel background, evoking a sense of sophisticated AI educational content in a futuristic minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIOoxKRS1qD70p2r4uGPjQ1Etq68MJbIvNlQ67-9JIvqOJtgFuRKfax9BxuXORWfimGyBYo7k-eBTXK7CL1plWijwCt_FasejTfOvlha6xlNPASCiAei1iyRt2-Jt7BOHS0FJRr1imw2CJS7-S2OoDkeXhaZuODTMtDRFnFj3ClAIlp3xUq1xiJ89EjShIJsaIvtrIMhTOUghogn_F67PTlRXOEhOqGv_U3aeughA9RLsqwA2Yf0k"/>
+<div class="absolute top-3 right-3 bg-primary text-white text-[10px] px-2 py-1 rounded-full uppercase font-bold tracking-widest">Urgent</div>
+</div>
+<div class="space-y-xs flex-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">school</span>
+                            Coursera • Stanford
+                        </div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">Deep Learning Specialization</h4>
+<p class="text-body-md text-on-surface-variant">Master the foundations of Deep Learning, structure ML projects, and build neural networks.</p>
+</div>
+<div class="flex items-center justify-between pt-md">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-blue-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-6 h-6 rounded-full bg-green-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-6 h-6 rounded-full bg-surface-container border-2 border-white flex items-center justify-center text-[10px] text-primary-fixed-dim font-bold">+12k</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md shadow-sm active:scale-95 transition-all">Enroll Now</button>
+</div>
+</div>
+<!-- Project Card -->
+<div class="bg-surface-container rounded-[24px] p-md space-y-md flex flex-col border border-white/40 hover:shadow-lg transition-all hover:-translate-y-1">
+<div class="h-40 rounded-xl overflow-hidden bg-white relative flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-primary-fixed-dim animate-float">terminal</span>
+<div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> Hands-on
+                        </div>
+</div>
+<div class="space-y-xs flex-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+                            Internal Project • Capstone
+                        </div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">Sentiment Analysis Engine</h4>
+<p class="text-body-md text-on-surface-variant">Build a real-time NLP engine using Transformers and deploy it via FastAPI. Bridges the PyTorch gap.</p>
+</div>
+<div class="flex items-center justify-between pt-md">
+<span class="text-label-md text-primary font-bold">+15% Readiness</span>
+<button class="border-2 border-primary text-primary px-4 py-2 rounded-full font-label-md hover:bg-primary hover:text-white transition-all active:scale-95">Start Project</button>
+</div>
+</div>
+<!-- Learning Resource 3 -->
+<div class="glass-card rounded-[24px] p-md space-y-md flex flex-col hover:shadow-lg transition-all hover:-translate-y-1">
+<div class="h-40 rounded-xl overflow-hidden bg-white/50 relative">
+<img class="w-full h-full object-cover" data-alt="An abstract visualization of cloud computing and AI orchestration. Soft geometric shapes in warm peaches and cool blues float in a balanced composition, representing efficient data processing and infrastructure design. High-end, airy aesthetic with clean lines and soft diffused shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnLkZ5Em0t3CEmKxGGEmHZi2SSx6oN4pgy_uV1WEfQy4OKZ05bHHjUMe1tBCwLA85JY61j6q0tIAc2-IG9ovYpki_9TU-kqet5kWam6DWS_TX4f-orYxHVsuDfuyDG_o7qz7blqhDUE6Wq8z-_N4XBPbFlvG7FWgJb8KZiAElbudBMurJvGtysmKh-TOnGUzD5CYmxdk7wq9gRG9VRYljwqLtu7KMFP8GKWdO9hPzp9v8rMVZxpeQ"/>
+</div>
+<div class="space-y-xs flex-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+                            Tech Guide • 12m Read
+                        </div>
+<h4 class="font-title-lg text-title-lg text-on-surface leading-tight">MLOps Best Practices 2024</h4>
+<p class="text-body-md text-on-surface-variant">Critical reading for deploying models at scale. Focuses on CI/CD pipelines for machine learning models.</p>
+</div>
+<div class="flex items-center justify-between pt-md">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span class="text-label-sm">Save to Library</span>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md shadow-sm active:scale-95 transition-all">Read Guide</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Spacer for Bottom Nav -->
+<div class="h-32"></div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50 flex justify-around items-center p-2 backdrop-blur-md border border-white/30 bg-secondary-container/60 shadow-[0_8px_32px_rgba(30,41,59,0.08)] rounded-full">
+<a class="flex flex-col items-center justify-center text-on-secondary-container px-4 py-2 hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm">Guide</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container px-4 py-2 hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm">Resume</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container px-4 py-2 hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label-sm text-label-sm">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container px-4 py-2 hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-sm text-label-sm">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-4 py-2 hover:scale-105 transition-transform active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm">Plan</span>
+</a>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('skillRadar').getContext('2d');
+            
+            const data = {
+                labels: [
+                    'Python Architecture',
+                    'Deep Learning',
+                    'Data Science',
+                    'Cloud MLOps',
+                    'Math & Stats',
+                    'Soft Skills'
+                ],
+                datasets: [{
+                    label: 'Current Skills',
+                    data: [85, 45, 75, 50, 65, 90],
+                    fill: true,
+                    backgroundColor: 'rgba(43, 99, 137, 0.3)',
+                    borderColor: '#2b6389',
+                    pointBackgroundColor: '#2b6389',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#2b6389',
+                    borderWidth: 3
+                }, {
+                    label: 'Required Skills',
+                    data: [95, 90, 85, 80, 85, 85],
+                    fill: true,
+                    backgroundColor: 'rgba(198, 228, 247, 0.4)',
+                    borderColor: 'rgba(198, 228, 247, 0.8)',
+                    pointBackgroundColor: 'rgba(198, 228, 247, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(198, 228, 247, 1)',
+                    borderDash: [5, 5],
+                    borderWidth: 2
+                }]
+            };
+
+            const config = {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: { tension: 0.2 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true, color: 'rgba(0,0,0,0.05)' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: {
+                                font: {
+                                    family: 'Inter',
+                                    size: window.innerWidth < 768 ? 10 : 12,
+                                    weight: '600'
+                                },
+                                color: '#111c2d'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body></html>

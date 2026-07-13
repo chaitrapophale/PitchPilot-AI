@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Internship Finder | Career Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#98ccf8",
+                    "surface-bright": "#f9f9ff",
+                    "outline-variant": "#c1c7cf",
+                    "tertiary": "#6a5d45",
+                    "surface-container": "#e7eeff",
+                    "on-tertiary-fixed": "#241a07",
+                    "tertiary-container": "#cab89b",
+                    "surface": "#f9f9ff",
+                    "on-secondary-container": "#4a6677",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9ff",
+                    "on-surface-variant": "#41474e",
+                    "on-surface": "#111c2d",
+                    "inverse-surface": "#263143",
+                    "primary-container": "#8cc0eb",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#cbe6ff",
+                    "surface-dim": "#cfdaf2",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001e30",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dee8ff",
+                    "secondary-container": "#c6e4f7",
+                    "secondary": "#466272",
+                    "on-background": "#111c2d",
+                    "secondary-fixed": "#c9e7fa",
+                    "outline": "#71787f",
+                    "secondary-fixed-dim": "#adcbdd",
+                    "on-tertiary-container": "#554832",
+                    "on-primary-container": "#0d4f74",
+                    "inverse-primary": "#98ccf8",
+                    "on-secondary-fixed": "#001e2c",
+                    "on-primary-fixed-variant": "#054b70",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#2b6389",
+                    "surface-container-low": "#f0f3ff",
+                    "on-tertiary-fixed-variant": "#52452f",
+                    "error": "#ba1a1a",
+                    "surface-variant": "#d8e3fb",
+                    "surface-container-highest": "#d8e3fb",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#2e4a5a",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#2b6389",
+                    "tertiary-fixed-dim": "#d7c4a7",
+                    "tertiary-fixed": "#f4e0c1",
+                    "inverse-on-surface": "#ecf1ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-width": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "xl": "64px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "lg": "40px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2; /* Brand Base */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(191, 221, 240, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .internship-card {
+            background-color: #FFEBCC;
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .internship-card:active {
+            transform: scale(0.98);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface">
+<!-- Top AppBar (JSON Component Implementation) -->
+<header class="bg-surface/60 backdrop-blur-md flex justify-between items-center px-margin-mobile py-sm w-full z-50 fixed top-0 left-0">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young tech-savvy professional smiling confidently. The lighting is soft and natural, emphasizing a modern light-mode aesthetic with a background featuring soft pastels of light blue and pale yellow, echoing the brand's Intellectual Companion persona. High-quality digital photography style with clean edges and premium feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvu2UrHrjnP8Nl8Wz8kVITE1K2y_B8-6QsZT_3-AKzt5Q4TvKUbkKi3_klpCSkRDj3KgKc03ax44mQG6RiloIcF3gW0RDXCT0go4ALEtefiaMolWyFMNktIwyKYbH5UqFJzMLuLJ38h_NRxBJ0MCo2AUC5uHnKCWFH_TbzeEPsDbGp77Xm8A-Yf8BFVC_FJcsBVSI8mqKECQpEUSrYu_0uQ40V8a76PhVNpHFwEeKQKTrF6xDtowI"/>
+</div>
+<h1 class="font-title-lg text-title-lg text-primary">Good Morning, Alex</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-max-width mx-auto">
+<!-- Search & Filter Area -->
+<section class="mb-lg">
+<div class="flex gap-sm items-center mb-md">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border-none bg-surface-container-lowest focus:ring-2 focus:ring-primary-container font-body-md text-on-surface placeholder:text-outline transition-all" placeholder="Search internships..." type="text"/>
+</div>
+<button class="p-4 bg-primary-container text-on-primary-container rounded-xl active:scale-95 transition-transform">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Category Chips -->
+<div class="flex gap-xs overflow-x-auto custom-scrollbar pb-xs">
+<div class="px-4 py-2 bg-primary/10 text-primary rounded-full font-label-md whitespace-nowrap border border-primary/20">Remote</div>
+<div class="px-4 py-2 bg-secondary-container/30 text-secondary rounded-full font-label-md whitespace-nowrap border border-outline-variant">Salary</div>
+<div class="px-4 py-2 bg-secondary-container/30 text-secondary rounded-full font-label-md whitespace-nowrap border border-outline-variant">Tech</div>
+<div class="px-4 py-2 bg-secondary-container/30 text-secondary rounded-full font-label-md whitespace-nowrap border border-outline-variant">Design</div>
+<div class="px-4 py-2 bg-secondary-container/30 text-secondary rounded-full font-label-md whitespace-nowrap border border-outline-variant">Marketing</div>
+<div class="px-4 py-2 bg-secondary-container/30 text-secondary rounded-full font-label-md whitespace-nowrap border border-outline-variant">Finance</div>
+</div>
+</section>
+<!-- Internship List -->
+<section class="space-y-md">
+<div class="flex justify-between items-end mb-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Top Picks for You</h2>
+<span class="font-label-md text-primary">See All</span>
+</div>
+<!-- Card 1 (AI Recommended) -->
+<div class="internship-card p-md rounded-[24px] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm">
+<img class="w-full h-full object-contain" data-alt="A minimalist tech company logo featuring a sleek, abstract geometric shape in royal blue. The design is modern and clean, set against a stark white background. The aesthetic is professional, futuristic, and premium, representing a high-end software development firm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABESWY445sNzTjkhV8ozXgsvp9tPzRS7VDJ-vYYUgOLyfXS7xL7G3knHnePik8bXcRRATvxDDHQsmyYNK7LmvIowTNEEMR3XXKkFHQ8MTpfU1wJtQyvZ2pULx-Yt32xMMjR7tC0FIRF6TF9vBOiDNWU-Js9ijDFM7BNnYrO_SufVvLGKqv8tU4DjKg2QgQ4U9Pu7hpeSfUEO8H0598C6LdqoMzDWr5waWaqpqryakuDdpH-2sRSbM"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Product Design Intern</h3>
+<p class="font-body-md text-on-surface-variant">Stellar Systems • San Francisco, CA</p>
+</div>
+</div>
+<div class="glass-card px-3 py-1 rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm">AI Recommended</span>
+</div>
+</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<span class="font-label-sm text-primary">95% Match</span>
+<span class="font-label-sm text-on-surface-variant">Fit Score</span>
+</div>
+<div class="h-3 w-full bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[95%]"></div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-outline">Deadline</p>
+<p class="font-label-md text-on-surface">Oct 24, 2023</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-full font-label-md hover:shadow-lg transition-shadow active:scale-95 duration-150">Apply Now</button>
+<button class="px-6 py-3 border-1.5 border-primary text-primary rounded-full font-label-md hover:bg-primary/5 transition-colors active:scale-95 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="internship-card p-md rounded-[24px]">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm">
+<img class="w-full h-full object-contain" data-alt="A creative boutique agency logo with a vibrant, playful font in coral and teal. The background is a crisp off-white. The lighting is bright and cheerful, evoking a sense of innovative energy and artistic freedom within a modern studio environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmvSYC_1KhV9cF5uVfZO0of70bmXfsz5HZxk96dqMfE6mweqVLWO8Vuvb9qkevLZLTNAHPBU6OFDXAR0MsSGAkYUArCaxUc4X0m_DVVLO9iyLvcwL_1RWIIEeXQxfLdg3Ulv_zzEoxeB-bjMjdTlNDd0eg_GPbnE2caocdJpAUEactjepx2QhAv8xfpCJRgSkPghcoUA25aFtmjjCSral2i8Iz3asY7n1dzJBHMIcet1mP_8JOapc"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Software Engineering Intern</h3>
+<p class="font-body-md text-on-surface-variant">CloudFlow • Remote</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<span class="font-label-sm text-primary">82% Match</span>
+<span class="font-label-sm text-on-surface-variant">Fit Score</span>
+</div>
+<div class="h-3 w-full bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[82%]"></div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-outline">Salary</p>
+<p class="font-label-md text-on-surface">$45/hr</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-full font-label-md hover:shadow-lg transition-shadow active:scale-95 duration-150">Apply Now</button>
+<button class="px-6 py-3 border-1.5 border-primary text-primary rounded-full font-label-md hover:bg-primary/5 transition-colors active:scale-95 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="internship-card p-md rounded-[24px]">
+<div class="flex justify-between items-start mb-md">
+<div class="flex gap-md">
+<div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center p-2 shadow-sm">
+<img class="w-full h-full object-contain" data-alt="A corporate financial firm logo featuring a classic shield emblem in deep navy and gold. Set against a clean light gray background, the design radiates trust, stability, and traditional high-end values while remaining visually clean and uncluttered." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIb_C4HIT0zJucwLfGTRHhL2jGY9vFpi8YiFZeXsocU3DWN2271yl0QdJHPvFrNNHQ0ejidO5elo2HHhpOMfAZy5b-WHOoEo2miX_-ONoBgcYJne1nfPSyWeSWJMML_Wpho9sqh-lvreDLr9ZVkMP1PSF1OSJxnecreHEavoq_2BBar-TaaeUjwOygtAGma3eUKKcYJxQJGQfi-EegWWu5IvLx1xmtjSICgNtyRer_9adJwPYBPp8"/>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Data Analyst Intern</h3>
+<p class="font-body-md text-on-surface-variant">FinEdge Global • New York, NY</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-md mb-lg">
+<div class="flex-1">
+<div class="flex justify-between mb-xs">
+<span class="font-label-sm text-primary">78% Match</span>
+<span class="font-label-sm text-on-surface-variant">Fit Score</span>
+</div>
+<div class="h-3 w-full bg-secondary-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[78%]"></div>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-outline">Type</p>
+<p class="font-label-md text-on-surface">Hybrid</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 py-3 bg-primary text-on-primary rounded-full font-label-md hover:shadow-lg transition-shadow active:scale-95 duration-150">Apply Now</button>
+<button class="px-6 py-3 border-1.5 border-primary text-primary rounded-full font-label-md hover:bg-primary/5 transition-colors active:scale-95 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">bookmark</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (JSON Component Implementation) -->
+<nav class="fixed bottom-sm left-0 w-full z-50 flex justify-around items-center px-sm">
+<div class="bg-secondary-container/60 backdrop-blur-xl border border-white/30 fixed bottom-base left-margin-mobile right-margin-mobile rounded-full shadow-lg flex justify-around items-center py-2 px-2">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all px-4 py-1 rounded-full active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Roadmap -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all px-4 py-1 rounded-full active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-label-sm text-label-sm">Roadmap</span>
+</a>
+<!-- AI Mentor -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all px-4 py-1 rounded-full active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Mentor</span>
+</a>
+<!-- Internships (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">work</span>
+<span class="font-label-sm text-label-sm">Internships</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all px-4 py-1 rounded-full active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for chips
+        document.querySelectorAll('.flex.gap-xs > div').forEach(chip => {
+            chip.addEventListener('click', function() {
+                // Clear others
+                document.querySelectorAll('.flex.gap-xs > div').forEach(c => {
+                    c.classList.remove('bg-primary/10', 'text-primary', 'border-primary/20');
+                    c.classList.add('bg-secondary-container/30', 'text-secondary', 'border-outline-variant');
+                });
+                // Set active
+                this.classList.remove('bg-secondary-container/30', 'text-secondary', 'border-outline-variant');
+                this.classList.add('bg-primary/10', 'text-primary', 'border-primary/20');
+            });
+        });
+
+        // Save bookmark toggle
+        document.querySelectorAll('button:has(.material-symbols-outlined:contains("bookmark"))').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+            });
+        });
+    </script>
+</body></html>

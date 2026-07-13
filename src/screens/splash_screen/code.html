@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#0d4f74",
+                        "surface-dim": "#cfdaf2",
+                        "surface-container-highest": "#d8e3fb",
+                        "tertiary-fixed": "#f4e0c1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#41474e",
+                        "surface-container": "#e7eeff",
+                        "tertiary": "#6a5d45",
+                        "on-secondary-fixed": "#001e2c",
+                        "tertiary-fixed-dim": "#d7c4a7",
+                        "surface-tint": "#2b6389",
+                        "secondary-container": "#c6e4f7",
+                        "on-secondary-fixed-variant": "#2e4a5a",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#98ccf8",
+                        "primary-container": "#8cc0eb",
+                        "secondary-fixed": "#c9e7fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-background": "#111c2d",
+                        "outline-variant": "#c1c7cf",
+                        "primary": "#2b6389",
+                        "outline": "#71787f",
+                        "surface-variant": "#d8e3fb",
+                        "inverse-on-surface": "#ecf1ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#466272",
+                        "inverse-surface": "#263143",
+                        "on-tertiary-container": "#554832",
+                        "on-primary-fixed-variant": "#054b70",
+                        "surface-container-high": "#dee8ff",
+                        "on-surface": "#111c2d",
+                        "secondary-fixed-dim": "#adcbdd",
+                        "surface": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-secondary-container": "#4a6677",
+                        "tertiary-container": "#cab89b",
+                        "inverse-primary": "#98ccf8",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed": "#241a07",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#52452f",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#cbe6ff",
+                        "on-primary-fixed": "#001e30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "xl": "64px",
+                        "max-width": "1280px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #FFF9D2, #FFEBCC, #f9f9ff, #FFF9D2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(191, 221, 240, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+        }
+
+        .loading-shimmer {
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="animated-bg min-h-screen flex items-center justify-center p-margin-mobile md:p-0">
+<!-- Subtle Background Shader Effect (Embedded if placeholder existed, using custom CSS for now) -->
+<div class="fixed inset-0 pointer-events-none opacity-40 mix-blend-soft-light"></div>
+<!-- Main Splash Container -->
+<main class="relative z-10 w-full max-w-lg flex flex-col items-center">
+<!-- Illustration Section -->
+<div class="relative w-full aspect-square md:w-[480px] md:h-[480px] flex items-center justify-center mb-lg float-animation">
+<!-- Glassmorphic Glow Background -->
+<div class="absolute inset-0 rounded-full bg-primary-container/20 blur-3xl"></div>
+<!-- Main Illustration (Predicted High-End Design Pattern) -->
+<div class="relative w-full h-full glass-card rounded-[48px] flex items-center justify-center overflow-hidden">
+<img class="w-4/5 h-4/5 object-contain mix-blend-multiply opacity-90 transition-transform duration-700 hover:scale-105" data-alt="A futuristic, abstract digital illustration of a neural network composed of soft pastel blue and iridescent glowing nodes. The structure appears like a delicate celestial map or an intelligent data web, suspended in a warm, cream-colored minimalist environment. Soft light leaks from the edges, creating a calm, high-end tech aesthetic with depth and glassmorphic transparency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZpVMpnAcEkbeWfs4HAcdCXb2UeVGZRWEijwApZ9U6WXdZF5LQwqrYayjuqOJxvCVWtxFQsHkIJbkm1b8p_Vfiwh2pmUe667Q-bgQUiZ4fYsy_D722vQ_-DjLMTzkHe6o70IaB0w8FvIe40a5CzqEDYLuVzAY8rbqYf5d9EepQCPGMu_Yt9cgEhsv_xhwwDz0pt3cl40dbvm3AwrfefAApMjO-pRBIo9HcnbeIq3XD0YvmaGiaUKk"/>
+<!-- Floating Detail Chips (Organic UI Depth) -->
+<div class="absolute top-12 right-12 glass-card px-sm py-xs rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]">bolt</span>
+<span class="font-label-sm text-label-sm text-on-surface">Precision AI</span>
+</div>
+<div class="absolute bottom-16 left-8 glass-card px-sm py-xs rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-on-surface">Neural Path</span>
+</div>
+</div>
+</div>
+<!-- Identity Section -->
+<div class="text-center space-y-sm">
+<div class="flex items-center justify-center gap-xs mb-xs">
+<span class="material-symbols-outlined text-primary text-[32px] md:text-[40px]" style="font-variation-settings: 'FILL' 1;">explore</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">PathPilot AI</h1>
+</div>
+<p class="font-body-lg text-body-lg text-secondary opacity-80 max-w-[280px] mx-auto leading-relaxed">
+                Your AI Career Mentor
+            </p>
+</div>
+<!-- Progress Indicator -->
+<div class="mt-xl w-full max-w-[240px] space-y-base">
+<div class="relative h-[6px] w-full bg-secondary-container/40 rounded-full overflow-hidden">
+<!-- Progress Fill -->
+<div class="absolute top-0 left-0 h-full bg-primary-container rounded-full transition-all duration-300 ease-out" id="loading-bar" style="width: 0%">
+<div class="loading-shimmer absolute inset-0"></div>
+</div>
+</div>
+<div class="flex justify-between items-center px-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="loading-text">Initializing system...</span>
+<span class="font-label-sm text-label-sm text-primary" id="percentage">0%</span>
+</div>
+</div>
+</main>
+<!-- Background Atmospheric Particles (Canvas-less CSS) -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="absolute top-[10%] left-[20%] w-64 h-64 bg-primary-fixed/20 rounded-full blur-[100px] animate-pulse"></div>
+<div class="absolute bottom-[20%] right-[10%] w-96 h-96 bg-tertiary-fixed/30 rounded-full blur-[120px] animate-pulse" style="animation-delay: 2s;"></div>
+</div>
+<script>
+        // Loading sequence logic
+        const progressBar = document.getElementById('loading-bar');
+        const percentageText = document.getElementById('percentage');
+        const loadingText = document.getElementById('loading-text');
+        
+        const steps = [
+            { threshold: 20, text: "Syncing career paths..." },
+            { threshold: 50, text: "Optimizing AI neural engine..." },
+            { threshold: 80, text: "Curating your journey..." },
+            { threshold: 100, text: "Ready to launch" }
+        ];
+
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.random() * 2;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                // Potential transition trigger here
+            }
+            
+            progressBar.style.width = `${progress}%`;
+            percentageText.innerText = `${Math.floor(progress)}%`;
+
+            const currentStep = steps.find(s => progress < s.threshold) || steps[steps.length - 1];
+            loadingText.innerText = currentStep.text;
+
+        }, 50);
+
+        // Subtle hover interaction for the glass card
+        const card = document.querySelector('.glass-card');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 768) return;
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+        
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    </script>
+</body></html>

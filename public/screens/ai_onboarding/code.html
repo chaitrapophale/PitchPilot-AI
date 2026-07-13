@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Career Discovery | AI Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#98ccf8",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary": "#6a5d45",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-fixed": "#241a07",
+                        "tertiary-container": "#cab89b",
+                        "surface": "#f9f9ff",
+                        "on-secondary-container": "#4a6677",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9ff",
+                        "on-surface-variant": "#41474e",
+                        "on-surface": "#111c2d",
+                        "inverse-surface": "#263143",
+                        "primary-container": "#8cc0eb",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#cbe6ff",
+                        "surface-dim": "#cfdaf2",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001e30",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "secondary-container": "#c6e4f7",
+                        "secondary": "#466272",
+                        "on-background": "#111c2d",
+                        "secondary-fixed": "#c9e7fa",
+                        "outline": "#71787f",
+                        "secondary-fixed-dim": "#adcbdd",
+                        "on-tertiary-container": "#554832",
+                        "on-primary-container": "#0d4f74",
+                        "inverse-primary": "#98ccf8",
+                        "on-secondary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#054b70",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6389",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#52452f",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d8e3fb",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#2e4a5a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#2b6389",
+                        "tertiary-fixed-dim": "#d7c4a7",
+                        "tertiary-fixed": "#f4e0c1",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2; /* Brand Base: Level 0 */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(191, 221, 240, 0.6); /* Secondary Accent #BFDDF0 at 60% */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+        }
+
+        .peach-card {
+            background: #FFEBCC; /* Level 1 Cards */
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+            border-radius: 24px;
+        }
+
+        .progress-container {
+            height: 12px;
+            background: #BFDDF0; /* Secondary Accent */
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #2b6389; /* Primary Accent */
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-transition {
+            transition: all 0.5s ease-in-out;
+        }
+
+        .fade-enter { opacity: 0; transform: translateY(10px); }
+        .fade-exit { opacity: 0; transform: translateY(-10px); }
+
+        .btn-hover {
+            transition: transform 0.15s ease;
+        }
+        .btn-hover:active {
+            transform: scale(0.95);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top AppBar (Identity Anchor) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/60 backdrop-blur-md px-margin-mobile md:px-margin-desktop py-sm flex justify-between items-center">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-lg text-primary">Onboarding</h1>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a young person smiling warmly, lit with soft daylight against a clean, minimal pastel peach background. The image has a high-end, contemporary feel, consistent with a clean UI design. The lighting is flattering and optimistic, using soft shadows to create subtle depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT12irTDV37zWfzenFsKoB3S_sZ-rX7VTX_fCp4qAvtQIhqDu-3kCPzkUjGd334T6GII_DjaR2yo4WQUD_vmORZJr-Xl5hj4oebgxowjk0ICN6WEaiRsq5_CZhR5XfIVbXLz1zPwFsR2FpE7gRoCRdIg2OKKMV5YG-naSkkN3NNiUxSF_HXaa8j75LfIDvZ8wUWuXqaIkODYCrz5SQjD49YB51m1X1dAnOOt_z9_bw0ftcAGpuddM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center pt-32 pb-margin-mobile px-margin-mobile">
+<!-- Progress Indicator -->
+<div class="w-full max-w-[600px] mb-lg">
+<div class="flex justify-between items-end mb-xs">
+<p class="font-label-md text-label-md text-secondary" id="step-counter">Step 1 of 4</p>
+<p class="font-label-sm text-label-sm text-outline" id="step-label">Personal Goals</p>
+</div>
+<div class="progress-container">
+<div class="progress-bar" id="progress-indicator" style="width: 25%;"></div>
+</div>
+</div>
+<!-- Conversational Cards Container -->
+<div class="w-full max-w-[600px] relative min-h-[450px]">
+<!-- Step 1: Career Preference -->
+<div class="step-transition peach-card p-lg md:p-xl flex flex-col gap-md absolute inset-0 opacity-100" id="step-1">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface-variant">AI Mentor</span>
+</div>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-on-surface">What is your preferred career?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tell me about the path that excites you most. We'll use this to tailor your roadmap.</p>
+<div class="flex flex-col gap-sm mt-md">
+<input class="w-full px-md py-sm rounded-xl border border-outline-variant bg-white/50 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none font-body-md text-body-md" placeholder="e.g. UX Designer, Data Scientist..." type="text"/>
+<div class="flex flex-wrap gap-xs">
+<button class="px-sm py-xs rounded-full bg-primary-container/20 text-on-primary-container font-label-md text-label-md hover:bg-primary-container/40 transition-colors">Software Engineering</button>
+<button class="px-sm py-xs rounded-full bg-primary-container/20 text-on-primary-container font-label-md text-label-md hover:bg-primary-container/40 transition-colors">Digital Marketing</button>
+<button class="px-sm py-xs rounded-full bg-primary-container/20 text-on-primary-container font-label-md text-label-md hover:bg-primary-container/40 transition-colors">Product Mgmt</button>
+</div>
+</div>
+</div>
+<!-- Step 2: Dream Company (Hidden by default) -->
+<div class="step-transition peach-card p-lg md:p-xl flex flex-col gap-md absolute inset-0 opacity-0 pointer-events-none translate-x-12" id="step-2">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">corporate_fare</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface-variant">AI Mentor</span>
+</div>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-on-surface">What is your dream company?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Is there a specific place you aspire to work? We'll find people there for you to meet.</p>
+<div class="mt-md relative">
+<div class="w-full h-40 rounded-2xl mb-md bg-cover bg-center" data-alt="A clean, minimalist workplace background showing a modern office lobby with glass walls and soft, natural light. The aesthetic is high-tech and premium, utilizing a soft blue and peach color palette with plenty of negative space. The mood is professional, welcoming, and optimistic, reflecting a high-tier corporate environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuroA5ugfLkNRnLf9TBiCtwPYrYBuxmel-pjOnP10z0TyKRb7Vhw3bSFfZ1N-bYLdXhXJzuaeQNWwwih5Xgpabf-SnHoPr-yEYfaG92JQ1Z4SU79iOqny54nTUaNQ-K3BlQ0M9L7i_Fjw7vBQ4fIdCu399YjzdgDLOYcsFwNqpYc7Zc7UV-OLA680DYk-uuJ2tpoVOqF4QRXlsWKgeoLqkmemrlV5BSuVqclUnKh6T_bTbYhsJJ2o')"></div>
+<input class="w-full px-md py-sm rounded-xl border border-outline-variant bg-white/50 focus:ring-2 focus:ring-primary transition-all outline-none font-body-md text-body-md" placeholder="e.g. Google, Tesla, a local startup..." type="text"/>
+</div>
+</div>
+<!-- Step 3: Skills (Placeholder for logic) -->
+<div class="step-transition peach-card p-lg md:p-xl flex flex-col gap-md absolute inset-0 opacity-0 pointer-events-none translate-x-12" id="step-3">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<span class="font-title-lg text-title-lg text-on-surface-variant">AI Mentor</span>
+</div>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-on-surface">Select your top 3 skills.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Don't worry, you can always update these later.</p>
+<div class="grid grid-cols-2 gap-sm mt-md">
+<label class="flex items-center gap-sm p-sm glass-card rounded-xl cursor-pointer hover:bg-white/40 transition-all border-none">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-label-md text-label-md">Public Speaking</span>
+</label>
+<label class="flex items-center gap-sm p-sm glass-card rounded-xl cursor-pointer hover:bg-white/40 transition-all border-none">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-label-md text-label-md">Problem Solving</span>
+</label>
+<label class="flex items-center gap-sm p-sm glass-card rounded-xl cursor-pointer hover:bg-white/40 transition-all border-none">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-label-md text-label-md">Writing</span>
+</label>
+<label class="flex items-center gap-sm p-sm glass-card rounded-xl cursor-pointer hover:bg-white/40 transition-all border-none">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-label-md text-label-md">Collaboration</span>
+</label>
+</div>
+</div>
+<!-- Step 4: Completion -->
+<div class="step-transition peach-card p-lg md:p-xl flex flex-col items-center justify-center gap-md absolute inset-0 opacity-0 pointer-events-none translate-x-12" id="step-4">
+<div class="w-24 h-24 rounded-full bg-primary-container/30 flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-[64px] text-primary" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface text-center">Ready to fly!</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-xs">I've crafted a custom career roadmap just for you.</p>
+<button class="mt-lg w-full bg-primary text-on-primary font-title-lg text-title-lg py-md rounded-full shadow-lg btn-hover">Go to Dashboard</button>
+</div>
+</div>
+<!-- Navigation Buttons -->
+<div class="w-full max-w-[600px] mt-lg flex justify-between items-center px-sm">
+<button class="flex items-center gap-xs font-label-md text-label-md text-secondary btn-hover opacity-0 pointer-events-none" id="back-btn">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+                Back
+            </button>
+<button class="flex items-center gap-xs px-xl py-sm bg-primary text-on-primary rounded-full font-title-lg text-title-lg shadow-md btn-hover" id="next-btn">
+                Next
+                <span class="material-symbols-outlined">arrow_forward_ios</span>
+</button>
+</div>
+</main>
+<!-- Interactive Background Particles (Pure CSS/JS micro-interaction) -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-40" id="particles"></div>
+<script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        const labels = ["Personal Goals", "Career Ambitions", "Skill Assessment", "Finishing Up"];
+
+        const nextBtn = document.getElementById('next-btn');
+        const backBtn = document.getElementById('back-btn');
+        const progressBar = document.getElementById('progress-indicator');
+        const counter = document.getElementById('step-counter');
+        const label = document.getElementById('step-label');
+
+        function updateStep(newStep) {
+            // Hide current step
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            currentEl.style.opacity = '0';
+            currentEl.style.pointerEvents = 'none';
+            currentEl.classList.add(newStep > currentStep ? '-translate-x-12' : 'translate-x-12');
+            currentEl.classList.remove('translate-x-0');
+
+            // Show new step
+            currentStep = newStep;
+            const nextEl = document.getElementById(`step-${currentStep}`);
+            nextEl.style.opacity = '1';
+            nextEl.style.pointerEvents = 'auto';
+            nextEl.classList.remove('translate-x-12', '-translate-x-12');
+            nextEl.classList.add('translate-x-0');
+
+            // Update UI
+            progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
+            counter.innerText = `Step ${currentStep} of ${totalSteps}`;
+            label.innerText = labels[currentStep - 1];
+
+            // Update buttons
+            backBtn.style.opacity = currentStep > 1 ? '1' : '0';
+            backBtn.style.pointerEvents = currentStep > 1 ? 'auto' : 'none';
+            
+            if (currentStep === totalSteps) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'flex';
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) updateStep(currentStep + 1);
+        });
+
+        backBtn.addEventListener('click', () => {
+            if (currentStep > 1) updateStep(currentStep - 1);
+        });
+
+        // Simple floating background effect
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 15; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'absolute rounded-full bg-primary/10';
+            const size = Math.random() * 60 + 20;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.top = `${Math.random() * 100}%`;
+            dot.style.filter = 'blur(20px)';
+            dot.style.animation = `float ${Math.random() * 10 + 10}s infinite ease-in-out alternate`;
+            particleContainer.appendChild(dot);
+        }
+
+        // Floating animation definition
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(${Math.random() * 50}px, ${Math.random() * 50}px) scale(1.1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body></html>

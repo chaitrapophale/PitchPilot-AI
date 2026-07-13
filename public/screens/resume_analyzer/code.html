@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resume AI Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#98ccf8",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c1c7cf",
+                        "tertiary": "#6a5d45",
+                        "surface-container": "#e7eeff",
+                        "on-tertiary-fixed": "#241a07",
+                        "tertiary-container": "#cab89b",
+                        "surface": "#f9f9ff",
+                        "on-secondary-container": "#4a6677",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9ff",
+                        "on-surface-variant": "#41474e",
+                        "on-surface": "#111c2d",
+                        "inverse-surface": "#263143",
+                        "primary-container": "#8cc0eb",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#cbe6ff",
+                        "surface-dim": "#cfdaf2",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001e30",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dee8ff",
+                        "secondary-container": "#c6e4f7",
+                        "secondary": "#466272",
+                        "on-background": "#111c2d",
+                        "secondary-fixed": "#c9e7fa",
+                        "outline": "#71787f",
+                        "secondary-fixed-dim": "#adcbdd",
+                        "on-tertiary-container": "#554832",
+                        "on-primary-container": "#0d4f74",
+                        "inverse-primary": "#98ccf8",
+                        "on-secondary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#054b70",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#2b6389",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#52452f",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#d8e3fb",
+                        "surface-container-highest": "#d8e3fb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#2e4a5a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#2b6389",
+                        "tertiary-fixed-dim": "#d7c4a7",
+                        "tertiary-fixed": "#f4e0c1",
+                        "inverse-on-surface": "#ecf1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2; /* Brand Base */
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(191, 221, 240, 0.6); /* Secondary Accent #BFDDF0 */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+        }
+        .tonal-card {
+            background-color: #FFEBCC; /* Secondary Background */
+            box-shadow: 0 8px 32px rgba(30, 41, 59, 0.04);
+        }
+        .gauge-ring {
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen text-on-surface pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/60 backdrop-blur-md flex justify-between items-center px-margin-mobile py-sm w-full z-50 fixed top-0 left-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly young man with glasses, smiling softly, high-quality studio lighting, soft cream background, professional corporate style for a tech professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXt_W0pKYESrwCNWWDpVJz6fBqJk-8jSSlfA_fapOkmE8r1wqcSGGBV5RvbTFMcvTyjSenJV8xEOusELX0kIAQ9OzptwwZ2DKzGJZfB0puegqc78C-dNeYRRjJx665HU6f1Qy5sYYnlPpVr1ZzY36fiICiMlHYY0MIvjqsQDWdQ_3mvK1dPNsjO9dUaUfGUBRfnPul-scWKe_-xWrfPi93onb9rsYE7di5hQ1EmHSktUOPkpZUgCQ"/>
+</div>
+<h1 class="font-title-lg text-title-lg text-primary">Good Morning, Alex</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2 rounded-full hover:bg-white/20">notifications</button>
+</header>
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Upload & Score Section -->
+<section class="md:col-span-4 space-y-gutter">
+<div class="tonal-card p-md rounded-[24px] flex flex-col items-center text-center">
+<h2 class="font-label-md text-label-md text-secondary mb-4">ATS OPTIMIZATION</h2>
+<!-- Circular Gauge -->
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-white/30" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary gauge-ring" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.65" stroke-dashoffset="90.47" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-lg text-display-lg text-primary">82</span>
+<span class="font-label-sm text-label-sm text-secondary">OF 100</span>
+</div>
+</div>
+<p class="mt-6 font-body-md text-body-md text-on-surface-variant">Your resume is performing well, but we found critical gaps in keyword alignment.</p>
+</div>
+<!-- Upload Dropzone -->
+<div class="glass-card p-lg rounded-[24px] border-dashed border-2 border-primary/30 flex flex-col items-center justify-center cursor-pointer hover:bg-white/40 transition-all group">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 group-hover:scale-110 transition-transform">cloud_upload</span>
+<span class="font-label-md text-label-md text-on-primary-container">Update Resume</span>
+<span class="text-xs text-secondary mt-1">PDF or DOCX (Max 5MB)</span>
+</div>
+</section>
+<!-- Analysis Detail Section -->
+<section class="md:col-span-8 space-y-gutter">
+<!-- Keyword Comparison -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<!-- Skills Detected -->
+<div class="tonal-card p-md rounded-[24px]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<h3 class="font-label-md text-label-md text-primary">Skills Detected</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-label-sm">UI Design</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-label-sm">Figma</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-label-sm">React</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-label-sm">Tailwind CSS</span>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-label-sm font-label-sm">User Research</span>
+</div>
+</div>
+<!-- Missing Keywords -->
+<div class="tonal-card p-md rounded-[24px]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-label-md text-label-md text-error">Missing Keywords</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-error-container/40 text-on-error-container rounded-full text-label-sm font-label-sm">Stakeholder Management</span>
+<span class="px-3 py-1 bg-error-container/40 text-on-error-container rounded-full text-label-sm font-label-sm">A/B Testing</span>
+<span class="px-3 py-1 bg-error-container/40 text-on-error-container rounded-full text-label-sm font-label-sm">Metrics</span>
+</div>
+</div>
+</div>
+<!-- AI Rewrites (Asymmetric Layout) -->
+<div class="space-y-sm">
+<h3 class="font-title-lg text-title-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        AI Mentor Suggestions
+                    </h3>
+<div class="grid grid-cols-1 gap-sm">
+<!-- Rewrite Card 1 -->
+<div class="glass-card p-md rounded-[24px] flex flex-col md:flex-row gap-md items-start">
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Rewrite bullets</span>
+<p class="text-on-surface-variant font-body-md line-through mt-2 italic opacity-60">"I worked on the website design using Figma and talked to users."</p>
+<p class="text-on-primary-container font-body-lg mt-2 font-medium">"Spearheaded end-to-end design for high-traffic web applications, leveraging Figma to increase user engagement by 24% through iterative prototyping."</p>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-full font-label-md shadow-md active:scale-95 transition-all self-end md:self-center">
+                                Apply
+                            </button>
+</div>
+<!-- Verb Suggestions -->
+<div class="glass-card p-md rounded-[24px]">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Better action verbs</span>
+<div class="flex flex-wrap gap-3 mt-4">
+<div class="bg-white/40 p-3 rounded-xl border border-white/20 flex-1 min-w-[140px]">
+<span class="text-xs text-secondary-fixed-variant">Instead of "Led"</span>
+<p class="font-label-md text-primary mt-1">Orchestrated</p>
+</div>
+<div class="bg-white/40 p-3 rounded-xl border border-white/20 flex-1 min-w-[140px]">
+<span class="text-xs text-secondary-fixed-variant">Instead of "Helped"</span>
+<p class="font-label-md text-primary mt-1">Facilitated</p>
+</div>
+<div class="bg-white/40 p-3 rounded-xl border border-white/20 flex-1 min-w-[140px]">
+<span class="text-xs text-secondary-fixed-variant">Instead of "Made"</span>
+<p class="font-label-md text-primary mt-1">Architected</p>
+</div>
+</div>
+</div>
+<!-- Progress Bar for specific section -->
+<div class="tonal-card p-md rounded-[24px]">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface">Experience Impact</span>
+<span class="font-label-md text-label-md text-primary">65%</span>
+</div>
+<div class="w-full bg-secondary-container h-[12px] rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+<p class="mt-3 text-xs text-secondary italic">Tip: Quantify your results with data points (%, $, #) to increase this score.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-sm left-0 w-full z-50 flex justify-around items-center px-sm">
+<div class="bg-secondary-container/60 backdrop-blur-xl border border-white/30 shadow-lg fixed bottom-base left-margin-mobile right-margin-mobile rounded-full flex justify-around items-center py-2 px-4 h-16 max-w-[500px] mx-auto w-[calc(100%-32px)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-label-sm text-label-sm">Roadmap</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Mentor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label-sm text-label-sm">Internships</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button (FAB) - Suppression logic applied, but added here as placeholder for AI re-run if context changed -->
+<!-- Suppressed for Analysis Screen per instructions -->
+<script>
+        // Micro-interaction for the Gauge
+        document.addEventListener('DOMContentLoaded', () => {
+            const circle = document.querySelector('.gauge-ring');
+            if (circle) {
+                // Circumference is 2 * PI * 80 = 502.65
+                // 82% of 502.65 = 412.17
+                // Dashoffset for 82% = 502.65 - 412.17 = 90.48
+                setTimeout(() => {
+                    circle.style.strokeDashoffset = "90.48";
+                }, 300);
+            }
+        });
+    </script>
+</body></html>

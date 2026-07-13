@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Mentor | Intellectual Companion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#0d4f74",
+                      "surface-dim": "#cfdaf2",
+                      "surface-container-highest": "#d8e3fb",
+                      "tertiary-fixed": "#f4e0c1",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#41474e",
+                      "surface-container": "#e7eeff",
+                      "tertiary": "#6a5d45",
+                      "on-secondary-fixed": "#001e2c",
+                      "tertiary-fixed-dim": "#d7c4a7",
+                      "surface-tint": "#2b6389",
+                      "secondary-container": "#c6e4f7",
+                      "on-secondary-fixed-variant": "#2e4a5a",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#98ccf8",
+                      "primary-container": "#8cc0eb",
+                      "secondary-fixed": "#c9e7fa",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "on-background": "#111c2d",
+                      "outline-variant": "#c1c7cf",
+                      "primary": "#2b6389",
+                      "outline": "#71787f",
+                      "surface-variant": "#d8e3fb",
+                      "inverse-on-surface": "#ecf1ff",
+                      "on-tertiary": "#ffffff",
+                      "secondary": "#466272",
+                      "inverse-surface": "#263143",
+                      "on-tertiary-container": "#554832",
+                      "on-primary-fixed-variant": "#054b70",
+                      "surface-container-high": "#dee8ff",
+                      "on-surface": "#111c2d",
+                      "secondary-fixed-dim": "#adcbdd",
+                      "surface": "#f9f9ff",
+                      "surface-container-low": "#f0f3ff",
+                      "on-secondary-container": "#4a6677",
+                      "tertiary-container": "#cab89b",
+                      "inverse-primary": "#98ccf8",
+                      "background": "#f9f9ff",
+                      "on-tertiary-fixed": "#241a07",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed-variant": "#52452f",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#cbe6ff",
+                      "on-primary-fixed": "#001e30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "48px",
+                      "xl": "64px",
+                      "max-width": "1280px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "lg": "40px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2; /* Brand Base: Level 0 */
+            scroll-behavior: smooth;
+        }
+        .glass-panel {
+            background: rgba(191, 221, 240, 0.6); /* Secondary Accent #BFDDF0 */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+        }
+        .expandable-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .message-stream {
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- Top Navigation Anchor -->
+<header class="bg-surface/60 backdrop-blur-md flex justify-between items-center px-margin-mobile py-sm w-full z-50 fixed top-0 docked full-width">
+<div class="flex items-center gap-base">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly young woman with a warm, encouraging smile, set against a soft blurred office background with warm afternoon sunlight filtering through. The style is clean, modern, and high-quality, reflecting the intellectual companion brand identity with soft pastel lighting and high-end photographic clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzahja2LZRE0BwEoNKpEWH1sO8uCIUJFarzq-bH9RdN-upTiTk6E4Kp8xMIX3gJbCL9gSUSclpF88Cph9iWsmLw-DdRBhyRlSUsY_lt2dORfqv-OiIsGtK_XOd7sWr2w8nJmVSbSjTFB6kZJFDqOqnF6Rv3PKgqy_cSx7GKJbgQVqQessNtEM95WIdx8c_l8oisTSPemOMLe-6KCH0EijYcy69-r8sV_ozDwjzRHOd8eGXH6D8ths"/>
+</div>
+<h1 class="font-title-lg text-title-lg text-primary">Good Morning, Alex</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity p-2">notifications</button>
+</header>
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop pt-xl pb-32">
+<!-- Welcome Section (Conditional Animation) -->
+<section class="mt-lg text-center mb-xl">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm">How can I guide your career today?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Your personal mentor for career growth, skills gap analysis, and professional storytelling.</p>
+</section>
+<!-- Chat Canvas -->
+<div class="space-y-lg">
+<!-- User Message: Request -->
+<div class="flex justify-end w-full">
+<div class="bg-primary text-on-primary rounded-[24px] rounded-tr-xs px-md py-sm max-w-[80%] shadow-md">
+<p class="font-body-md text-body-md">Can you review my current resume for Product Design roles and suggest some internships?</p>
+</div>
+</div>
+<!-- AI Message: Expandable Card Response -->
+<div class="flex justify-start w-full">
+<div class="glass-panel rounded-[24px] rounded-tl-xs p-md max-w-[90%] md:max-w-[75%] shadow-lg">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">AI Mentor</span>
+</div>
+<p class="font-body-md text-body-md mb-md">I've analyzed your background. Your portfolio is strong in visual design, but we can highlight more user research impact. Here are my tailored recommendations:</p>
+<!-- Expandable Recommendations -->
+<div class="space-y-sm">
+<!-- Card 1 -->
+<details class="group expandable-card bg-surface/40 rounded-xl overflow-hidden border border-white/20">
+<summary class="flex justify-between items-center p-md cursor-pointer hover:bg-white/20 transition-all list-none">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-title-lg text-body-lg font-semibold">Resume Optimizations</span>
+</div>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-md pb-md font-body-md text-on-surface-variant space-y-base">
+<p>• Quantify your impact: Change "Designed mobile app" to "Increased user retention by 15% through a redesigned mobile onboarding flow."</p>
+<p>• Add "Figma Prototyping" to your top skills section.</p>
+<button class="mt-base text-primary font-label-md flex items-center gap-xs">Apply all suggestions <span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>
+</div>
+</details>
+<!-- Card 2 -->
+<details class="group expandable-card bg-surface/40 rounded-xl overflow-hidden border border-white/20">
+<summary class="flex justify-between items-center p-md cursor-pointer hover:bg-white/20 transition-all list-none">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">work</span>
+<span class="font-title-lg text-body-lg font-semibold">Curated Internships</span>
+</div>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-md pb-md space-y-sm">
+<div class="p-sm bg-white/40 rounded-lg flex justify-between items-center">
+<div>
+<p class="font-label-md font-bold">Product Design Intern</p>
+<p class="text-xs text-on-surface-variant">Stripe • Remote • Summer 2024</p>
+</div>
+<button class="bg-primary text-on-primary px-sm py-xs rounded-full text-xs">Apply</button>
+</div>
+<div class="p-sm bg-white/40 rounded-lg flex justify-between items-center">
+<div>
+<p class="font-label-md font-bold">UX Researcher</p>
+<p class="text-xs text-on-surface-variant">Airbnb • San Francisco • Hybrid</p>
+</div>
+<button class="bg-primary text-on-primary px-sm py-xs rounded-full text-xs">Apply</button>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- Typing Animation Simulation -->
+<div class="flex justify-start w-full">
+<div class="glass-panel rounded-[24px] rounded-tl-xs px-md py-sm flex items-center gap-xs text-primary/60">
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+<div class="typing-dot"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Input Bar Area (Floating Glassmorphism) -->
+<div class="fixed bottom-0 left-0 w-full z-50 p-margin-mobile md:p-md pointer-events-none">
+<div class="max-w-[800px] mx-auto w-full pointer-events-auto">
+<!-- Quick Actions -->
+<div class="flex gap-sm mb-sm overflow-x-auto pb-xs no-scrollbar justify-center md:justify-start">
+<button class="whitespace-nowrap bg-primary-container/30 text-on-primary-container px-md py-xs rounded-full font-label-md flex items-center gap-xs hover:bg-primary-container/50 transition-all border border-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                    Review my resume
+                </button>
+<button class="whitespace-nowrap bg-primary-container/30 text-on-primary-container px-md py-xs rounded-full font-label-md flex items-center gap-xs hover:bg-primary-container/50 transition-all border border-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">search</span>
+                    Find internships
+                </button>
+<button class="whitespace-nowrap bg-primary-container/30 text-on-primary-container px-md py-xs rounded-full font-label-md flex items-center gap-xs hover:bg-primary-container/50 transition-all border border-primary-container/20">
+<span class="material-symbols-outlined text-[18px]">school</span>
+                    Skill Roadmap
+                </button>
+</div>
+<!-- Main Input Container -->
+<div class="glass-panel rounded-full p-xs flex items-center shadow-xl border-white/50">
+<button class="p-sm text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-md text-on-surface placeholder:text-on-surface-variant/60 px-sm" placeholder="Message your mentor..." type="text"/>
+<div class="flex items-center gap-xs pr-xs">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-white/20 transition-all active:scale-95" id="voice-btn">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Hub (Shell) -->
+<nav class="fixed bottom-sm left-0 w-full z-50 flex justify-around items-center px-sm md:hidden">
+<div class="bg-secondary-container/60 backdrop-blur-xl border border-white/30 rounded-full flex justify-around items-center w-full max-w-[400px] py-xs px-sm shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-label-sm text-label-sm">Roadmap</span>
+</a>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Mentor</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label-sm text-label-sm">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Interactive Background (Subtle) -->
+<div class="fixed inset-0 -z-10 pointer-events-none opacity-40">
+
+</div>
+<script>
+        // Simple Interaction Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const voiceBtn = document.getElementById('voice-btn');
+            let isListening = false;
+
+            voiceBtn.addEventListener('click', () => {
+                isListening = !isListening;
+                if (isListening) {
+                    voiceBtn.classList.add('text-error', 'animate-pulse');
+                    voiceBtn.querySelector('span').textContent = 'graphic_eq';
+                } else {
+                    voiceBtn.classList.remove('text-error', 'animate-pulse');
+                    voiceBtn.querySelector('span').textContent = 'mic';
+                }
+            });
+
+            // Smooth scroll for message stream
+            const chatContainer = document.querySelector('main');
+            const observer = new MutationObserver(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+            observer.observe(chatContainer, { childList: true, subtree: true });
+        });
+    </script>
+</body></html>

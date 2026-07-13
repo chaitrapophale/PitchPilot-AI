@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PathPilot AI - Build Your Dream Career</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#0d4f74",
+                    "surface-dim": "#cfdaf2",
+                    "surface-container-highest": "#d8e3fb",
+                    "tertiary-fixed": "#f4e0c1",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#41474e",
+                    "surface-container": "#e7eeff",
+                    "tertiary": "#6a5d45",
+                    "on-secondary-fixed": "#001e2c",
+                    "tertiary-fixed-dim": "#d7c4a7",
+                    "surface-tint": "#2b6389",
+                    "secondary-container": "#c6e4f7",
+                    "on-secondary-fixed-variant": "#2e4a5a",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#98ccf8",
+                    "primary-container": "#8cc0eb",
+                    "secondary-fixed": "#c9e7fa",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-background": "#111c2d",
+                    "outline-variant": "#c1c7cf",
+                    "primary": "#2b6389",
+                    "outline": "#71787f",
+                    "surface-variant": "#d8e3fb",
+                    "inverse-on-surface": "#ecf1ff",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#466272",
+                    "inverse-surface": "#263143",
+                    "on-tertiary-container": "#554832",
+                    "on-primary-fixed-variant": "#054b70",
+                    "surface-container-high": "#dee8ff",
+                    "on-surface": "#111c2d",
+                    "secondary-fixed-dim": "#adcbdd",
+                    "surface": "#f9f9ff",
+                    "surface-container-low": "#f0f3ff",
+                    "on-secondary-container": "#4a6677",
+                    "tertiary-container": "#cab89b",
+                    "inverse-primary": "#98ccf8",
+                    "background": "#f9f9ff",
+                    "on-tertiary-fixed": "#241a07",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed-variant": "#52452f",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#cbe6ff",
+                    "on-primary-fixed": "#001e30"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "48px",
+                    "xl": "64px",
+                    "max-width": "1280px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "lg": "40px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #FFF9D2; /* Brand Anchor: Warm cream background */
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(191, 221, 240, 0.6); /* Brand Anchor: Secondary Accent #BFDDF0 at 60% */
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .btn-interaction:active {
+            transform: scale(0.98);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop">
+<!-- Top Navigation Bar (Partial Mock for Identity) -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-margin-mobile py-sm z-50 bg-transparent">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary font-bold" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-extrabold tracking-tight">PathPilot AI</span>
+</div>
+</header>
+<main class="max-w-max-width w-full grid grid-cols-1 md:grid-cols-2 gap-lg items-center pt-xl">
+<!-- Left Content Section -->
+<section class="flex flex-col gap-md z-10 order-2 md:order-1 text-center md:text-left">
+<div class="space-y-sm">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface max-w-xl">
+                    Build your dream career with AI
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    Personalized roadmaps, resume reviews, internships, and skill tracking—all in one intelligent platform.
+                </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-col gap-sm mt-md w-full max-w-sm mx-auto md:mx-0">
+<!-- Primary Action -->
+<button class="btn-interaction bg-primary-container text-on-primary-container h-14 rounded-full font-label-md text-label-md flex items-center justify-center gap-xs shadow-[0_4px_12px_rgba(43,99,137,0.2)] hover:opacity-90 transition-all">
+                    Get Started
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Social/Alternative Actions -->
+<div class="flex flex-col gap-xs">
+<button class="btn-interaction border-1.5 border-outline text-on-surface h-12 rounded-full font-label-md text-label-md flex items-center justify-center gap-sm bg-white/40 hover:bg-white/60 transition-all border">
+<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG757vnYT7745132NaxCEH4fE33GR4sqVlPBij-_s9mX3Ss3XMGGk2N1Uctm18KMFK0SDkqqGXOs7_xkyW_tlTo_863zcNi3LHnyk0Vyniw8mK8XIZlJQNAEmanYmPMs_H6bZLSHBVJvq4xUhxlHShq462DeKOV04OVAOGIapiibsFZfxCaTrJX1KoFHxPLVIG0KgOB7645cYTnpJRCVcAU786gmEVScuP8H-IcOc1RXGN5zRiIfI"/>
+                        Continue with Google
+                    </button>
+<button class="btn-interaction text-primary font-label-md text-label-md h-12 rounded-full hover:bg-primary/5 transition-all">
+                        Continue with Email
+                    </button>
+</div>
+</div>
+<!-- Social Proof / Stats -->
+<div class="flex items-center gap-md mt-lg justify-center md:justify-start">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful diverse female student wearing glasses and a yellow sweater, set against a soft bokeh background of a modern university campus during golden hour. The visual style is premium digital photography with warm tones and professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt_a3bb4B0T6n0N6cB6E1gKEZMm0jIaVCEGFkp07obvEkTvAaYGKUh0NLb9f3uuGJiCCXDDDBXVXNMSu7sGvjCmHJX21TvG0VL995gwAjuUyzxmTJYJcpawfMOv6T6oxJAzS5giNqakxoOrZg1HDkEeKyz0vn8I9KEntY8ulx14WjaC193WdjZW9s_aI_UXW11EGuU6px2noxWdD4-_Wm54y7sT1CbUHQ_N4FylX9CPOjbCVBaqFk"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a young male professional in a smart casual blue shirt, smiling confidently at the camera. He is in a brightly lit, modern office environment with hints of minimalist architecture. The style is clean, sharp, and optimistic, matching a futuristic minimalist brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg1g5ePkbNjn552MhLwAGIxfVcBoirg6B5GmtFJUv7Xz73bqcUnUC3PCIS2edtxiq836zGe77NeQRy42BXF_anG-CEkGrrMo5d7b_0NnOvvnCySfz7RFWmLl4DWWzccpuacIFRF0uFMyV2XK13Xfi0k_hj6ZyWrRyrEqp-GiNl2oeLwUtQ9KkFrY2AOsDcrlR9XFarW1_SP50hYEOyeLrKl9VQqU0pferlbUZNt2UO1D4-3hUbcv0"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a young diverse student with curly hair, wearing a neutral-toned hoodie. The lighting is soft and high-key, reflecting a calming 'warm-tech' aesthetic. The background is a clean, minimalist studio setting with pastel blue and cream gradients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp8XkbR1iKaAOVywv2Qq96z4lJ2MwqOxwsbCPpsE5G62VUMV51B0qEYD0t2xfeqPKeK25Z_9FsvbvukLynWqGy0RpkMAoIr3FNQ-H64gEQvKk2oKzjuToICiy3bqVF80X6BwVRUuddfEiynw1Pf1KKutyeEFh9M9ysgyK7Ju3Be9lyY47HNhmIzOsfZsC27uPuXYm4W7VoXutP1IBzXN1KKDzUEx5qA24pJVpmk7QUN7Fg60px1Kw"/>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                    Joined by <span class="font-bold text-primary">10,000+</span> ambitious students
+                </p>
+</div>
+</section>
+<!-- Right Illustration Section (Asymmetric / Bento-ish) -->
+<section class="relative order-1 md:order-2 flex justify-center items-center h-[400px] md:h-[600px]">
+<!-- Main Illustration Card -->
+<div class="relative w-full h-full max-w-md animate-float">
+<div class="absolute inset-0 rounded-[48px] overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A high-end 3D digital illustration of a group of diverse students and a friendly, glowing AI holographic orb collaborating over a digital workspace. They are gathered around a floating, glassmorphic interface showing career roadmaps and skill charts. The environment is a futuristic, warm-lit study lounge with large windows, soft pastel colors like cream, light blue, and soft peach, following a futuristic minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6Jnw7RTFf_4MqbsqyLOw3m5G7nGAkBb4GU46JEz22IALRJrWyz6IZRb5hvqJjISHXyIT-_rf_eLTJNzvI8NZKKb5OesyM9s-qcvZzi3-ZeeMrtRfq_hRZrnQ45WEHOSFP5JFgO51JVr4szzV14ZfgIH0vsBNHXieUTCcgGSDUMm6YQzQc035CE_sP9HsN97RI2tOZuzxAMy3kA_UjcZW5Yji02F4tmkizoAecy46COJYi7J27Ns8"/>
+</div>
+<!-- Floating AI Element 1 -->
+<div class="glass-card absolute -top-8 -right-8 p-md rounded-xl shadow-lg flex items-center gap-sm max-w-[220px]">
+<div class="bg-primary-container p-xs rounded-lg text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-primary-container">AI Mentor</p>
+<p class="font-body-md text-[10px] leading-tight text-on-surface-variant">"Your roadmap is 85% complete!"</p>
+</div>
+</div>
+<!-- Floating Stats Element 2 -->
+<div class="glass-card absolute -bottom-6 -left-12 p-md rounded-xl shadow-lg hidden md:flex flex-col gap-xs min-w-[180px]">
+<p class="font-label-sm text-label-sm text-primary">Monthly Progress</p>
+<div class="h-2 w-full bg-secondary-accent/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%] rounded-full"></div>
+</div>
+<div class="flex justify-between">
+<span class="text-[10px] text-on-surface-variant">Python Mastery</span>
+<span class="text-[10px] font-bold text-primary">70%</span>
+</div>
+</div>
+</div>
+<!-- Background Atmospheric Shapes -->
+<div class="absolute -z-10 w-[120%] h-[120%] opacity-20 pointer-events-none">
+<div class="absolute top-1/4 right-0 w-64 h-64 bg-primary-fixed-dim blur-[100px] rounded-full"></div>
+<div class="absolute bottom-1/4 left-0 w-80 h-80 bg-tertiary-fixed-dim blur-[120px] rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- Footer / Subtle Navigation -->
+<footer class="mt-xl py-md w-full flex flex-col md:flex-row justify-between items-center border-t border-on-surface-variant/10 gap-sm opacity-60">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 PathPilot AI. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Subtle parallax on the background shapes based on mouse movement
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 10;
+                const moveX = (x - 0.5) * speed;
+                const moveY = (y - 0.5) * speed;
+                card.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+
+        // Tap feedback for buttons
+        const buttons = document.querySelectorAll('.btn-interaction');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 100);
+            });
+        });
+    </script>
+</body></html>
